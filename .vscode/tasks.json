@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "sqlproj: Build Azure CI CD Power BI Project",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"c:/Users/Dell/Downloads/Power BI Azure CICD/Azure CI CD Power BI Project/Azure CI CD Power BI Project.sqlproj"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "Builds the Azure CI CD Power BI Project SQL project"
+		}
+	]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4952516515a4ee1ca5be",
+  "position": {
+    "x": 1290.7808077321367,
+    "y": 274.38039351052817,
+    "z": 2,
+    "height": 252.90714532274768,
+    "width": 312.55505695547117,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "cktab"
+                        }
+                      },
+                      "Property": "department"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(cktab.department)",
+              "nativeQueryRef": "Count of department"
+            }
+          ]
+        }
+      }
+    },
+    "autoSelectVisualType": true,
+    "drillFilterOtherVisuals": true
+  }
+}

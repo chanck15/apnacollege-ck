@@ -1,0 +1,66 @@
+table cktab
+	lineageTag: 9515ac50-c45c-4dd9-b60e-2ecca4b15169
+
+	measure 'Total Sal' = SUM(cktab[sal])
+		lineageTag: 62a17032-7d92-42c9-a863-868258801840
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fe806b19-487b-4e24-acef-bac2f1d33c81
+		summarizeBy: sum
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: b583594b-da2d-4fd0-ac67-f0aa0650c502
+		summarizeBy: none
+		sourceColumn: name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sal
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 13f66555-1213-444a-9daa-7f696ee21be3
+		summarizeBy: sum
+		sourceColumn: sal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column department
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 8e0c8813-718b-402f-b460-bfe46f549633
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cktab = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("ckazuresqlserver.database.windows.net", "CK_Sample_Azure_DB"),
+				    dbo_cktab = Source{[Schema="dbo",Item="cktab"]}[Data]
+				in
+				    dbo_cktab
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

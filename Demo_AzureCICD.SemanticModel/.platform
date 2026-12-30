@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Demo_AzureCICD"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "23738fbd-422d-44dc-8e30-0a23da3a6eae"
+  }
+}

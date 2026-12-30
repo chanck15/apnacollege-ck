@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1f9008f0597a6d65e74b",
+  "position": {
+    "x": 930.50742147048675,
+    "y": 274.38039351052817,
+    "z": 1,
+    "height": 233.81981360027615,
+    "width": 314.94097342078015,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "cktab"
+                        }
+                      },
+                      "Property": "sal"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(cktab.sal)",
+              "nativeQueryRef": "Sum of sal"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

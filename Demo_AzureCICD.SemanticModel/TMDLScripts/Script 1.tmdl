@@ -1,0 +1,63 @@
+createOrReplace
+
+	model Model
+		culture: en-US
+		defaultPowerBIDataSourceVersion: powerBI_V3
+		sourceQueryCulture: en-IN
+		valueFilterBehavior: independent
+		dataAccessOptions
+			legacyRedirects
+			returnErrorValuesAsNull
+
+		table cktab
+			lineageTag: 9515ac50-c45c-4dd9-b60e-2ecca4b15169
+
+			column id
+				dataType: int64
+				formatString: 0
+				sourceProviderType: int
+				lineageTag: fe806b19-487b-4e24-acef-bac2f1d33c81
+				summarizeBy: sum
+				sourceColumn: id
+
+				annotation SummarizationSetBy = Automatic
+
+			column name
+				dataType: string
+				sourceProviderType: varchar(20)
+				lineageTag: b583594b-da2d-4fd0-ac67-f0aa0650c502
+				summarizeBy: none
+				sourceColumn: name
+
+				annotation SummarizationSetBy = Automatic
+
+			column sal
+				dataType: double
+				sourceProviderType: float
+				lineageTag: 13f66555-1213-444a-9daa-7f696ee21be3
+				summarizeBy: sum
+				sourceColumn: sal
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			partition cktab = m
+				mode:directQuery
+				source =
+						let
+						    Source = Sql.Database("ckazuresqlserver.database.windows.net", "CK_Sample_Azure_DB"),
+						    dbo_cktab = Source{[Schema="dbo",Item="cktab"]}[Data]
+						in
+						    dbo_cktab
+
+			annotation PBI_ResultType = Table
+
+		cultureInfo en-US
+
+		annotation __PBI_TimeIntelligenceEnabled = 1
+
+		annotation PBI_QueryOrder = ["cktab"]
+
+		annotation PBI_ProTooling = ["TMDLView_Desktop"]
+
